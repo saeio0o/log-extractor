@@ -70,4 +70,6 @@
 
 #undoClear[hidden]{display:none!important}
 
-[data-character-only][hidden],[data-third-only][hidden]{display:none!important}.formatbar .c{color:var(--c)}.formatbar button.marker-c{background:var(--hl-c)}.formatbar .swatch.c{background:white;border-top:1px solid var(--line);border-bottom:1px solid var(--line);border-right:1px solid var(--line)}.preset-dot{flex-shrink:0}.preset{white-space:normal;min-height:37px}.formatbar button.marker:not(.marker-a):not(.marker-b):not(.marker-c){background:var(--hl)}
+[data-character-only][hidden],[data-third-only][hidden],[data-fourth-only][hidden]{display:none!important}.formatbar .c{color:var(--c)}.formatbar button.marker-c{background:var(--hl-c)}.formatbar .swatch.c{background:white;border-top:1px solid var(--line);border-bottom:1px solid var(--line);border-right:1px solid var(--line)}.preset-dot{flex-shrink:0}.preset{white-space:normal;min-height:37px}.formatbar button.marker:not(.marker-a):not(.marker-b):not(.marker-c):not(.marker-r){background:var(--hl)}
+
+.formatbar .r{color:var(--r)}.formatbar button.marker-r{background:var(--hl-r)}.formatbar .swatch.r{background:white;border-top:1px solid var(--line);border-bottom:1px solid var(--line);border-right:1px solid var(--line)}

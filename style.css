@@ -68,6 +68,6 @@
 #saveLink{text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
 .preview-bottom{flex-wrap:wrap}
 
-#undoClear[hidden]{display:none!important}.formatbar button.marker:not(.marker-a):not(.marker-b){background:var(--hl-a)}
+#undoClear[hidden]{display:none!important}
 
 [data-character-only][hidden],[data-third-only][hidden]{display:none!important}.formatbar .c{color:var(--c)}.formatbar button.marker-c{background:var(--hl-c)}.formatbar .swatch.c{background:white;border-top:1px solid var(--line);border-bottom:1px solid var(--line);border-right:1px solid var(--line)}.preset-dot{flex-shrink:0}.preset{white-space:normal;min-height:37px}.formatbar button.marker:not(.marker-a):not(.marker-b):not(.marker-c){background:var(--hl)}

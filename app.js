@@ -1,8 +1,9 @@
 'use strict';
 const $=id=>document.getElementById(id);
-const defaults={font:'pretendard',verticalAlign:'top',nameSize:10.5,photoGap:18,translationGray:true,showTitle:false,titleText:'',titleSize:22,titleAlign:'center',titleColor:'#303541',titleHighlight:false,titleHighlightUseA:true,titleHighlightColor:'#EEEEEE',titlePages:'first',showHeader:false,headerText:'',headerSize:10,headerColor:'#9ca3af',pageNumberPosition:'bottom',pageNumberSize:10,pageNumberColor:'#b9b9b9',footerSize:11,footerAlign:'center',footerBottom:14,squarePortrait:true,autoDialogue:true,autoSpeaker:false,autoEmphasis:true,emphasisStyle:'highlight',autoHighlightMode:'default',autoHighlightCustomColor:'#EEEEEE',wrapMode:'word',pair:'none',manualPalette:'',highlightStyle:'thin',size:14,line:1.8,gap:24,tracking:-0.25,align:'left',dialogueBold:false,dialogueBar:false,dialogueStyle:'plain',avatarShape:'circle',avatarSize:40,coupleFooter:false,footerColor:'#b9b9b9',footerText:'',hideQuotes:true,indent:false,bodyColor:'#808080',dialogueColor:'#000000',barColor:'#a5aeb9',aColor:'#999999',bColor:'#999999',cColor:'#999999',highlight:'#EEEEEE',aHighlightColor:'#EEEEEE',bHighlightColor:'#EEEEEE',cHighlightColor:'#EEEEEE',bgColor:'#ffffff',transparent:false,bgFit:'cover',overlay:0,ratio:'9:16',width:600,height:1067,padX:48,padY:52,pageNumbers:false,scale:3,preset:'default'};
+const defaults={font:'pretendard',verticalAlign:'top',nameSize:10.5,photoGap:18,translationGray:true,showTitle:false,titleText:'',titleSize:22,titleAlign:'center',titleColor:'#303541',titleHighlight:false,titleHighlightUseA:true,titleHighlightColor:'#EEEEEE',titlePages:'first',showHeader:false,headerText:'',headerSize:10,headerColor:'#9ca3af',pageNumberPosition:'bottom',pageNumberSize:10,pageNumberColor:'#b9b9b9',footerSize:11,footerAlign:'center',footerBottom:26,footerBottomDefaultV2:true,squarePortrait:true,autoDialogue:true,autoSpeaker:false,autoEmphasis:true,emphasisStyle:'highlight',autoHighlightMode:'default',autoHighlightCustomColor:'#EEEEEE',wrapMode:'word',pair:'none',manualPalette:'',highlightStyle:'thin',size:14,line:1.8,gap:24,tracking:-0.25,align:'left',dialogueBold:false,dialogueBar:false,dialogueStyle:'plain',avatarShape:'circle',avatarSize:40,coupleFooter:false,footerColor:'#b9b9b9',footerText:'',hideQuotes:true,indent:false,bodyColor:'#808080',dialogueColor:'#000000',barColor:'#a5aeb9',aColor:'#999999',bColor:'#999999',cColor:'#999999',highlight:'#EEEEEE',aHighlightColor:'#EEEEEE',bHighlightColor:'#EEEEEE',cHighlightColor:'#EEEEEE',bgColor:'#ffffff',transparent:false,bgFit:'cover',overlay:0,ratio:'9:16',width:600,height:1067,padX:48,padY:52,pageNumbers:false,scale:3,preset:'default'};
 const previousPalettes={default:{barColor:'#a5aeb9',aColor:'#527f9d',bColor:'#af6483',highlight:'#f7e7a9'},eden:{barColor:'#8fbad5',aColor:'#527f9d',bColor:'#b76a87',highlight:'#f7dfe8'},smolder:{barColor:'#83b4a1',aColor:'#507e6e',bColor:'#8668aa',highlight:'#e5d9f3'},liam:{barColor:'#91b8df',aColor:'#555c68',bColor:'#5c89b2',highlight:'#d9eaf8'},hugo:{barColor:'#eeb18b',aColor:'#ba7750',bColor:'#98802e',highlight:'#f8e9b6'}};
-const presets={"default":{"barColor":"#a5aeb9","aColor":"#999999","bColor":"#999999","cColor":"#999999","highlight":"#EEEEEE","aHighlightColor":"#EEEEEE","bHighlightColor":"#EEEEEE","cHighlightColor":"#EEEEEE","dialogueStyle":"plain","autoSpeaker":false,"autoHighlightMode":"default"},"auto":{"barColor":"#a5aeb9","aColor":"#999999","bColor":"#999999","cColor":"#999999","highlight":"#EEEEEE","aHighlightColor":"#EEEEEE","bHighlightColor":"#EEEEEE","cHighlightColor":"#EEEEEE","dialogueStyle":"heart","autoSpeaker":true,"autoHighlightMode":"A"},"eden":{"barColor":"#a5aeb9","aColor":"#33B0DD","bColor":"#FF8FAB","cColor":"#999999","highlight":"#E2F2F8","aHighlightColor":"#E2F2F8","bHighlightColor":"#FFEAF0","cHighlightColor":"#EEEEEE","dialogueBar":false,"dialogueStyle":"heart","autoSpeaker":true,"autoHighlightMode":"A"},"smolder":{"barColor":"#a5aeb9","aColor":"#186818","bColor":"#6D2591","cColor":"#999999","highlight":"#E0F2E8","aHighlightColor":"#E0F2E8","bHighlightColor":"#F2EAFA","cHighlightColor":"#EEEEEE","dialogueBar":false,"dialogueStyle":"heart","autoSpeaker":true,"autoHighlightMode":"A"},"liam":{"barColor":"#a5aeb9","aColor":"#95ACBA","bColor":"#58BDE2","cColor":"#999999","highlight":"#EDF3F5","aHighlightColor":"#EDF3F5","bHighlightColor":"#E7F3FB","cHighlightColor":"#EEEEEE","dialogueBar":false,"dialogueStyle":"heart","autoSpeaker":true,"autoHighlightMode":"A"},"hugo":{"barColor":"#a5aeb9","aColor":"#FF7B7B","bColor":"#FFC851","cColor":"#999999","highlight":"#FFEBE8","aHighlightColor":"#FFEBE8","bHighlightColor":"#FFF5E1","cHighlightColor":"#EEEEEE","dialogueBar":false,"dialogueStyle":"heart","autoSpeaker":true,"autoHighlightMode":"A"},"lumiere":{"barColor":"#a5aeb9","aColor":"#777C83","bColor":"#A4ADB8","cColor":"#999999","highlight":"#ECEEF0","aHighlightColor":"#ECEEF0","bHighlightColor":"#F5F6F8","cHighlightColor":"#EEEEEE","dialogueBar":false,"dialogueStyle":"heart","autoSpeaker":true,"autoHighlightMode":"A"},"luca":{"barColor":"#a5aeb9","aColor":"#A9B2BD","bColor":"#E58B3B","cColor":"#999999","highlight":"#F2F4F6","aHighlightColor":"#F2F4F6","bHighlightColor":"#FFF0E3","cHighlightColor":"#EEEEEE","dialogueBar":false,"dialogueStyle":"heart","autoSpeaker":true,"autoHighlightMode":"A"},"enzo":{"barColor":"#a5aeb9","aColor":"#7B3F00","bColor":"#FFEE00","cColor":"#999999","highlight":"#F9EBDC","aHighlightColor":"#F9EBDC","bHighlightColor":"#FFFDDB","cHighlightColor":"#EEEEEE","dialogueBar":false,"dialogueStyle":"heart","autoSpeaker":true,"autoHighlightMode":"A"},"zero":{"barColor":"#a5aeb9","aColor":"#CCCCCC","bColor":"#283A7C","cColor":"#999999","highlight":"#F6F6F6","aHighlightColor":"#F6F6F6","bHighlightColor":"#E5E6EE","cHighlightColor":"#EEEEEE","dialogueBar":false,"dialogueStyle":"heart","autoSpeaker":true,"autoHighlightMode":"A"},"eli":{"barColor":"#a5aeb9","aColor":"#B57EDC","bColor":"#DC7E9A","cColor":"#4B311A","highlight":"#F7EEFF","aHighlightColor":"#F7EEFF","bHighlightColor":"#FFEFF4","cHighlightColor":"#F0ECEB","dialogueBar":false,"dialogueStyle":"heart","autoSpeaker":true,"autoHighlightMode":"A"},"lucas":{"barColor":"#a5aeb9","aColor":"#299FA7","bColor":"#DC7E9A","cColor":"#4B311A","highlight":"#E1F5F5","aHighlightColor":"#E1F5F5","bHighlightColor":"#FFEFF4","cHighlightColor":"#F0ECEB","dialogueBar":false,"dialogueStyle":"heart","autoSpeaker":true,"autoHighlightMode":"A"},"vance":{"barColor":"#a5aeb9","aColor":"#2D5A27","bColor":"#7F676D","cColor":"#4B311A","highlight":"#EAF4E8","aHighlightColor":"#EAF4E8","bHighlightColor":"#F3EBEE","cHighlightColor":"#F0ECEB","dialogueBar":false,"dialogueStyle":"heart","autoSpeaker":true,"autoHighlightMode":"A"},"code":{"barColor":"#a5aeb9","aColor":"#2E2E32","bColor":"#7F676D","cColor":"#4B311A","highlight":"#EDEDED","aHighlightColor":"#EDEDED","bHighlightColor":"#F3EBEE","cHighlightColor":"#F0ECEB","dialogueBar":false,"dialogueStyle":"heart","autoSpeaker":true,"autoHighlightMode":"A"},"karma":{"barColor":"#a5aeb9","aColor":"#B8860B","bColor":"#B80B0B","cColor":"#999999","highlight":"#F7EBCD","aHighlightColor":"#F7EBCD","bHighlightColor":"#FFE1E1","cHighlightColor":"#EEEEEE","dialogueBar":false,"dialogueStyle":"heart","autoSpeaker":true,"autoHighlightMode":"A"}};
+const presets={"default":{"barColor":"#a5aeb9","aColor":"#999999","bColor":"#999999","cColor":"#999999","highlight":"#EEEEEE","aHighlightColor":"#EEEEEE","bHighlightColor":"#EEEEEE","cHighlightColor":"#EEEEEE","dialogueStyle":"plain","autoSpeaker":false,"autoHighlightMode":"default"},"auto":{"barColor":"#a5aeb9","aColor":"#999999","bColor":"#999999","cColor":"#999999","highlight":"#EEEEEE","aHighlightColor":"#EEEEEE","bHighlightColor":"#EEEEEE","cHighlightColor":"#EEEEEE","dialogueStyle":"heart","autoSpeaker":true,"autoHighlightMode":"A"},"eden":{"barColor":"#a5aeb9","aColor":"#33B0DD","bColor":"#FF8FAB","cColor":"#999999","highlight":"#E2F2F8","aHighlightColor":"#E2F2F8","bHighlightColor":"#FFEAF0","cHighlightColor":"#EEEEEE","dialogueBar":false,"dialogueStyle":"heart","autoSpeaker":true,"autoHighlightMode":"A"},"smolder":{"barColor":"#a5aeb9","aColor":"#186818","bColor":"#6D2591","cColor":"#999999","highlight":"#E0F2E8","aHighlightColor":"#E0F2E8","bHighlightColor":"#F2EAFA","cHighlightColor":"#EEEEEE","dialogueBar":false,"dialogueStyle":"heart","autoSpeaker":true,"autoHighlightMode":"A"},"liam":{"barColor":"#a5aeb9","aColor":"#95ACBA","bColor":"#58BDE2","cColor":"#999999","highlight":"#EDF3F5","aHighlightColor":"#EDF3F5","bHighlightColor":"#E7F3FB","cHighlightColor":"#EEEEEE","dialogueBar":false,"dialogueStyle":"heart","autoSpeaker":true,"autoHighlightMode":"A"},"hugo":{"barColor":"#a5aeb9","aColor":"#FF7B7B","bColor":"#FFC851","cColor":"#999999","highlight":"#FFEBE8","aHighlightColor":"#FFEBE8","bHighlightColor":"#FFF5E1","cHighlightColor":"#EEEEEE","dialogueBar":false,"dialogueStyle":"heart","autoSpeaker":true,"autoHighlightMode":"A"},"lumiere":{"barColor":"#a5aeb9","aColor":"#777C83","bColor":"#A4ADB8","cColor":"#999999","highlight":"#EBEEF0","aHighlightColor":"#EBEEF0","bHighlightColor":"#F4F5F7","cHighlightColor":"#EEEEEE","dialogueBar":false,"dialogueStyle":"heart","autoSpeaker":true,"autoHighlightMode":"A"},"luca":{"barColor":"#a5aeb9","aColor":"#A9B2BD","bColor":"#E58B3B","cColor":"#999999","highlight":"#F1F3F5","aHighlightColor":"#F1F3F5","bHighlightColor":"#FFF0E3","cHighlightColor":"#EEEEEE","dialogueBar":false,"dialogueStyle":"heart","autoSpeaker":true,"autoHighlightMode":"A"},"enzo":{"barColor":"#a5aeb9","aColor":"#7B3F00","bColor":"#FFEE00","cColor":"#999999","highlight":"#F7EDE3","aHighlightColor":"#F7EDE3","bHighlightColor":"#FFF8DC","cHighlightColor":"#EEEEEE","dialogueBar":false,"dialogueStyle":"heart","autoSpeaker":true,"autoHighlightMode":"A"},"zero":{"barColor":"#a5aeb9","aColor":"#CCCCCC","bColor":"#283A7C","cColor":"#999999","highlight":"#F2F2F2","aHighlightColor":"#F2F2F2","bHighlightColor":"#E9EDF8","cHighlightColor":"#EEEEEE","dialogueBar":false,"dialogueStyle":"heart","autoSpeaker":true,"autoHighlightMode":"A"},"eli":{"barColor":"#a5aeb9","aColor":"#B57EDC","bColor":"#DC7E9A","cColor":"#4B311A","highlight":"#F2EAFA","aHighlightColor":"#F2EAFA","bHighlightColor":"#FFEAF0","cHighlightColor":"#F5EDE4","dialogueBar":false,"dialogueStyle":"heart","autoSpeaker":true,"autoHighlightMode":"A"},"lucas":{"barColor":"#a5aeb9","aColor":"#299FA7","bColor":"#DC7E9A","cColor":"#4B311A","highlight":"#E3F4F3","aHighlightColor":"#E3F4F3","bHighlightColor":"#FFEAF0","cHighlightColor":"#F5EDE4","dialogueBar":false,"dialogueStyle":"heart","autoSpeaker":true,"autoHighlightMode":"A"},"vance":{"barColor":"#a5aeb9","aColor":"#2D5A27","bColor":"#7F676D","cColor":"#4B311A","highlight":"#E7F2E5","aHighlightColor":"#E7F2E5","bHighlightColor":"#F5EDEF","cHighlightColor":"#F5EDE4","dialogueBar":false,"dialogueStyle":"heart","autoSpeaker":true,"autoHighlightMode":"A"},"code":{"barColor":"#a5aeb9","aColor":"#2E2E32","bColor":"#7F676D","cColor":"#4B311A","highlight":"#ECECEF","aHighlightColor":"#ECECEF","bHighlightColor":"#F5EDEF","cHighlightColor":"#F5EDE4","dialogueBar":false,"dialogueStyle":"heart","autoSpeaker":true,"autoHighlightMode":"A"},"karma":{"barColor":"#a5aeb9","aColor":"#B8860B","bColor":"#B80B0B","cColor":"#999999","highlight":"#FCF3DF","aHighlightColor":"#FCF3DF","bHighlightColor":"#FCEAEA","cHighlightColor":"#EEEEEE","dialogueBar":false,"dialogueStyle":"heart","autoSpeaker":true,"autoHighlightMode":"A"}};
+const previousHighlightPalettes={"lumiere":{"aHighlightColor":"#ECEEF0","bHighlightColor":"#F5F6F8"},"luca":{"aHighlightColor":"#F2F4F6"},"enzo":{"aHighlightColor":"#F9EBDC","bHighlightColor":"#FFFDDB"},"zero":{"aHighlightColor":"#F6F6F6","bHighlightColor":"#E5E6EE"},"eli":{"aHighlightColor":"#F7EEFF","bHighlightColor":"#FFEFF4","cHighlightColor":"#F0ECEB"},"lucas":{"aHighlightColor":"#E1F5F5","bHighlightColor":"#FFEFF4","cHighlightColor":"#F0ECEB"},"vance":{"aHighlightColor":"#EAF4E8","bHighlightColor":"#F3EBEE","cHighlightColor":"#F0ECEB"},"code":{"aHighlightColor":"#EDEDED","bHighlightColor":"#F3EBEE","cHighlightColor":"#F0ECEB"},"karma":{"aHighlightColor":"#F7EBCD","bHighlightColor":"#FFE1E1"}};
 const SAMPLE='*창밖으로는 언제나처럼 새하얀 눈발이 흩날리고 있었다. 에덴은 식탁 위에 두 잔의 커피를 내려놓고, 창백한 겨울빛이 번지는 거실을 바라보았다.*\n\n[A]오늘도 같이 있어 줄 거지?[/A]\n\n*블룸은 그의 손을 천천히 맞잡으며 미소 지었다.*\n\n[B]당연하지. 어디 안 가.[/B]\n\n**그의 곁에는 여전히 사랑하는 아내가 있었다.** 그것으로 충분했다.';
 const KEY='maengi-log-studio-v1';
 let saved={};try{saved=JSON.parse(localStorage.getItem(KEY)||'{}')}catch{}
@@ -43,10 +44,12 @@ function validSettings(v){let c={...defaults};for(const k of Object.keys(default
    c.dialogueBar=c.dialogueStyle==='bar';
  }
  if(v.footerBottom===undefined&&Number(v.footerLift)>0)c.footerBottom=clamp(c.padY-Number(v.footerLift),0,140);
+ // Update the previous default once, preserving every other custom value.
+ if(v.footerBottomDefaultV2===undefined&&Number(v.footerBottom)===14)c.footerBottom=defaults.footerBottom;
  // New settings track each manual palette override independently. Legacy
  // values matching a built-in palette were not explicit custom colors.
  if(v.preset==='default'&&v.pair==='auto')c.manualPalette='';else if(v.manualPalette===undefined){
-   c.manualPalette=paletteKeys.filter(k=>v[k]!==undefined&&!Object.values(presets).some(p=>p[k]?.toLowerCase()===c[k].toLowerCase())&&!Object.values(previousPalettes).some(p=>p[k]?.toLowerCase()===c[k].toLowerCase())).join(',');
+   c.manualPalette=paletteKeys.filter(k=>v[k]!==undefined&&!Object.values(presets).some(p=>p[k]?.toLowerCase()===c[k].toLowerCase())&&!Object.values(previousPalettes).some(p=>p[k]?.toLowerCase()===c[k].toLowerCase())&&!Object.values(previousHighlightPalettes).some(p=>p[k]?.toLowerCase()===c[k].toLowerCase())).join(',');
  }else c.manualPalette=paletteKeys.filter(k=>c.manualPalette.split(',').includes(k)).join(',');
  c.highlight=c.aHighlightColor;
  if(v.titleHighlightUseA===undefined&&v.titleHighlightColor&&v.titleHighlightColor.toLowerCase()!==defaults.titleHighlightColor.toLowerCase())c.titleHighlightUseA=false;
@@ -66,7 +69,7 @@ function updatePaletteControls(){
  $('resetPalette').disabled=!manual;const basic=cfg.pair==='none',third=!!characters[pair]?.C;document.querySelectorAll('[data-character-only]').forEach(e=>e.hidden=basic);document.querySelectorAll('[data-third-only]').forEach(e=>e.hidden=!third);$('aHighlightLabel').textContent=basic?'기본 형광펜':'A · 기본 형광펜';$('autoHighlightMode').querySelectorAll('option[data-character-only]').forEach(e=>e.disabled=basic);$('autoHighlightMode').querySelector('option[value=C]').disabled=!third;
  updateAutoHighlightControls();
 }
-function updateAutoHighlightControls(){const noHighlight=!cfg.autoEmphasis||cfg.emphasisStyle==='bold';$('autoHighlightMode').disabled=noHighlight;$('autoHighlightCustomRow').hidden=cfg.autoHighlightMode!=='custom';$('autoHighlightCustomColor').disabled=noHighlight;const color=autoHighlightColor('');$('autoHighlightSwatch').style.background=cfg.autoHighlightMode==='auto'?'linear-gradient(90deg, '+paletteColor('aHighlightColor')+' 0 50%, '+paletteColor('bHighlightColor')+' 50% 100%)':color;$('autoHighlightSwatch').title=cfg.autoHighlightMode==='auto'?'등장인물별 색상':color;$('autoHighlightSwatch').hidden=noHighlight;}
+function updateAutoHighlightControls(){const noHighlight=!cfg.autoEmphasis||cfg.emphasisStyle==='bold';$('autoHighlightMode').disabled=noHighlight;$('autoHighlightCustomRow').hidden=cfg.autoHighlightMode!=='custom';$('autoHighlightCustomColor').disabled=noHighlight;const color=autoHighlightColor('');$('autoHighlightSwatch').style.background=cfg.autoHighlightMode==='auto'?'linear-gradient(90deg, '+paletteColor('aHighlightColor')+(characters[activePair()]?.C?' 0 33.33%, '+paletteColor('bHighlightColor')+' 33.33% 66.66%, '+paletteColor('cHighlightColor')+' 66.66% 100%)':' 0 50%, '+paletteColor('bHighlightColor')+' 50% 100%)'):color;$('autoHighlightSwatch').title=cfg.autoHighlightMode==='auto'?'등장인물별 색상':color;$('autoHighlightSwatch').hidden=noHighlight;}
 function updateControls(){ for(const k of ['footerText','titleText','headerText'])$(k).value=cfg[k];updatePresentationControls();for(const k of [...numKeys,...colorKeys,...selectKeys])$(k).value=cfg[k];$('titleHighlightColor').value=titleHighlightColor();for(const k of boolKeys)$(k).checked=cfg[k];$('height').disabled=cfg.ratio!=='custom';$('overlayVal').value=cfg.overlay+'%';document.querySelectorAll('[data-align]').forEach(el=>el.classList.toggle('active',el.dataset.align===cfg.align));document.querySelectorAll('[data-preset]').forEach(el=>el.classList.toggle('active',el.dataset.preset===cfg.preset));$('bgName').textContent=bgName||'선택한 이미지 없음';$('removeBg').disabled=!bg;updatePaletteControls()}
 function notify(t){$('toast').textContent=t;$('toast').classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('toast').classList.remove('show'),2600)}
 function schedule(){clearTimeout(renderTimer);renderTimer=setTimeout(render,100);safeStore()}
@@ -193,26 +196,46 @@ function graphemes(t){return segment?[...segment.segment(t)].map(x=>x.segment):A
 // Dialogue formatting never changes the saved raw text. The renderer hides
 // a matched pair of outside quotation marks only, preserving inner quotations.
 const quotePairs={'"':'"','“':'”','「':'」','『':'』'};
-const characters={"eden":{"label":"에블","A":["에덴","홍예준","예준","EDEN"],"B":["블룸","도연홍","연홍","BLOOM"]},"smolder":{"label":"태설","A":["스몰더","한태온","태온","SMOLDER"],"B":["아스트리드","류설영","설영","ASTRID"]},"liam":{"label":"코슬","A":["리암","니콜라이","코냐","LIAM"],"B":["미스티","하윤슬","윤슬","MISTY"]},"hugo":{"label":"휴랄","A":["휴고","혜성","HUGO"],"B":["코랄","해슬","해솔","CORAL"]},"lumiere":{"label":"루테","A":["루미에르","LUMIERE","LUMIÈRE"],"B":["아르테미스","ARTEMIS"]},"luca":{"label":"루프","A":["루카","LUCA"],"B":["에프","F"]},"enzo":{"label":"엔비","A":["엔조","ENZO"],"B":["비비안","VIVIAN"]},"zero":{"label":"로우","A":["제로","ZERO"],"B":["연우","YEONWOO"]},"eli":{"label":"라야","A":["일라이","엘리","Eli"],"B":["프레야","Freja"],"C":["쉐리","SHERRY"]},"lucas":{"label":"카야","A":["루카스","LUCAS"],"B":["프레야","Freja"],"C":["쉐리","SHERRY"]},"vance":{"label":"밴프","A":["밴스","VANCE","DR.VANCE"],"B":["프레야","FREJA"],"C":["쉐리","SHERRY"]},"code":{"label":"코야","A":["코드","CODE"],"B":["프레야","FREJA"],"C":["쉐리","SHERRY"]},"karma":{"label":"카플","A":["카르마","KARMA"],"B":["애플","APPLE"]}};
+const characters={"eden":{"label":"에블","A":["에덴","홍예준","예준","EDEN"],"B":["블룸","도연홍","연홍","BLOOM"]},"smolder":{"label":"태설","A":["스몰더","한태온","태온","SMOLDER"],"B":["아스트리드","류설영","설영","ASTRID"]},"liam":{"label":"코슬","A":["리암","니콜라이","코냐","LIAM"],"B":["미스티","하윤슬","윤슬","MISTY"]},"hugo":{"label":"휴랄","A":["휴고","혜성","HUGO"],"B":["코랄","해슬","해솔","CORAL"]},"lumiere":{"label":"루테","A":["줄리안","Julian","루미에르","LUMIERE","LUMIÈRE"],"B":["다이아나","Diana","아르테미스","ARTEMIS"]},"luca":{"label":"루프","A":["루카","LUCA"],"B":["프란체스카","Francesca","에프","F"]},"enzo":{"label":"엔비","A":["엔조","ENZO"],"B":["비비안","VIVIAN"]},"zero":{"label":"로우","A":["제로","ZERO"],"B":["채연우","연우","YEONWOO"]},"eli":{"label":"라야","A":["일라이","엘리","에이트","Eli","EIGHT"],"B":["프레야","FREJA"],"C":["쉐리","SHERRY"]},"lucas":{"label":"카야","A":["루카스","LUCAS"],"B":["프레야","FREJA"],"C":["쉐리","SHERRY"]},"vance":{"label":"밴프","A":["밴스","VANCE","DR.VANCE"],"B":["프레야","FREJA"],"C":["쉐리","SHERRY"]},"code":{"label":"코야","A":["코드","CODE"],"B":["프레야","FREJA"],"C":["쉐리","SHERRY"]},"karma":{"label":"카플","A":["카르마","렌","Ren","KARMA"],"B":["애플","카논","Kanon","APPLE"]}};
 const portraitPaths={"eden":{"A":"portraits/eden.png","B":"portraits/bloom.png"},"smolder":{"A":"portraits/smolder.png","B":"portraits/astrid.png"},"liam":{"A":"portraits/liam.png","B":"portraits/misty.png"},"hugo":{"A":"portraits/hugo.png","B":"portraits/coral.png"},"lumiere":{"A":"portraits/lumi-re.png","B":"portraits/artemis.png"},"luca":{"A":"portraits/luca.png","B":"portraits/f.png"},"enzo":{"A":"portraits/enzo.png","B":"portraits/vivian.png"},"zero":{"A":"portraits/zero.png","B":"portraits/yeonwoo.png"},"eli":{"A":"portraits/eli.png","B":"portraits/freja-pink.png","C":"portraits/sherry.png"},"lucas":{"B":"portraits/freja-pink.png","C":"portraits/sherry.png"},"vance":{"A":"portraits/dr-vance.png","B":"portraits/freja-muted.png","C":"portraits/sherry.png"},"code":{"A":"portraits/code.png","B":"portraits/freja-muted.png","C":"portraits/sherry.png"},"karma":{"A":"portraits/karma.png","B":"portraits/apple.png"}};
 const opposite=p=>p==='A'?'B':p==='B'?'A':'';
 const rxEscape=t=>t.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
 function nameRegex(name,pattern=''){
  const latin=/^[A-Za-zÀ-ÖØ-öø-ÿ]/.test(name);
  const tail=latin?'(?![A-Za-zÀ-ÖØ-öø-ÿ])':name==='루카'?'(?!스)':'';
- return new RegExp((latin?'(?<![A-Za-zÀ-ÖØ-öø-ÿ])':'')+'(?:'+rxEscape(name)+')'+tail+pattern,'gi');
+ const flags=name==='F'?'g':'gi';
+ const boundary=latin?'(?<![A-Za-zÀ-ÖØ-öø-ÿ])':name==='렌'?'(?<![가-힣])':'';
+ return new RegExp(boundary+'(?:'+rxEscape(name)+')'+tail+pattern,flags);
 }
+const nameEnding='(?=$|[\\s,.!?。！？…，:：;“”"「」『』()\\[\\]<>·/—–-]|(?:은|는|이|가|을|를|의|에|와|과|도|만|께|아|야|님|씨|에게|한테|처럼|보다|마다|으로|로|였|였던|이었다))';
+function nameCount(t,name,pattern=''){return (t.match(nameRegex(name,pattern))||[]).length}
 function findPair(source){
  if(cfg.pair==='none')return '';
  if(characters[cfg.pair])return cfg.pair;
- let scores=Object.entries(characters).map(([id,c])=>[id,['A','B'].reduce((n,p)=>n+Math.max(0,...c[p].map(name=>{if(name==='F')return (source.match(nameRegex(name,'\\s*[:：]'))||[]).length;return (source.match(nameRegex(name))||[]).length;})),0)]);
- scores.sort((a,b)=>b[1]-a[1]);return scores[0][1]>0&&scores[0][1]>scores[1][1]?scores[0][0]:'';
+ // Shared names (FREJA/SHERRY) are not enough to choose one of four pairs.
+ // Count aliases once per character, prioritize evidence for both human partners.
+ const scores=Object.entries(characters).map(([id,c])=>{
+  const per=['A','B'].map(p=>Math.max(0,...c[p].map(name=>nameCount(source,name,nameEnding))));
+  return [id,per[0]+per[1]+(per[0]&&per[1]?3:0)];
+ }).sort((a,b)=>b[1]-a[1]);
+ return scores[0][1]>0&&scores[0][1]>scores[1][1]?scores[0][0]:'';
 }
 function matchName(t,c,pattern){
  if(!c)return '';
- let scores=['A','B','C'].filter(p=>c[p]).map(p=>[p,Math.max(0,...c[p].map(name=>(t.match(nameRegex(name,pattern))||[]).length))]).sort((a,b)=>b[1]-a[1]);
+ let scores=['A','B','C'].filter(p=>c[p]).map(p=>[p,Math.max(0,...c[p].map(name=>nameCount(t,name,pattern)))]).sort((a,b)=>b[1]-a[1]);
  return scores[0]?.[1]>0&&scores[0][1]>(scores[1]?.[1]||0)?scores[0][0]:'';
 }
+const subjectEnding='(?:은|는|이가|이|가)(?=\\s|[,，])';
+const speechVerbs='(?:말(?:했|하|을|을 꺼|을 이|을 건)|물(?:었|어|으)|대답|속삭|중얼|외쳤|외치|덧붙|되물|대꾸|입을\\s*열|입술을\\s*떼|입술을\\s*열|읊조|짖|으르렁|낑낑|울부짖|울음소리|짧게\\s*울)';
+const speechPattern='(?:의\\s*(?:말|질문|목소리|속삭임|대답|농담|고백|부탁|제안|선언|울음|짖는\\s*소리)|'+subjectEnding+'[^.!?。！？…\\n]{0,85}?'+speechVerbs+')';
+function speechName(t,c){return matchName(t,c,speechPattern)}
+function nearbyActor(t,c,reverse=false){
+ const parts=t.split(/(?<=[.!?。！？…])\s+|\n+/).filter(Boolean);
+ if(reverse)parts.reverse();
+ for(const part of parts){const hits=['A','B','C'].filter(p=>c[p]&&c[p].some(n=>nameCount(part,n,subjectEnding)>0));if(hits.length===1)return hits[0];if(hits.length>1)return '';}
+ return '';
+}
+const dogSound=/^(?:[“"「『(（]?\s*)?(?:(?:멍+|왈+|컹+|왕왕|낑낑|깨갱|으르렁|꺙+)[!！?？~….,，\s]*)+(?:[”"」』)）])?$/;
 function inspectBlock(raw,markedLog){
  let t=raw,person='',manual=false,isD=false;
  const tagged=t.match(/^([ \t]*)\[([ABCDN])\]([\s\S]*?)\[\/\2\]([ \t]*)$/);
@@ -221,7 +244,7 @@ function inspectBlock(raw,markedLog){
  if(narration)t=narration[1]+narration[3]+narration[4];
  const trimmed=t.trim(),first=trimmed[0],last=trimmed.at(-1),paired=(!narration||isD)&&trimmed.length>=2&&quotePairs[first]===last;
  if(!manual&&cfg.autoDialogue&&!narration){
-   isD=paired||Object.values(characters).some(c=>matchName(trimmed,c,'\\s*[:：]'))||/^[-—–]\s+\S/.test(trimmed)||(
+   isD=paired||Object.values(characters).some(c=>matchName(trimmed.split(/[:：]/)[0].trim(),c,'(?=$)')&&/^[^:：]{1,35}[:：]/.test(trimmed))||dogSound.test(trimmed)||/^[-—–]\s+\S/.test(trimmed)||(
      !/^\s*(?:\[|#{1,6}\s|\d+[.)]\s|[•※])/.test(trimmed)&&
      (/[?!！？]\s*$/.test(trimmed)&&trimmed.length<180||
        /(?:해요|했어요|이에요|예요|네[요]?|잖아|거야|할게|할래|하지 마|하지마|줄게|싶어|좋아|있어|없어|했어|왔어|떠나|말해|맞아|그래|알아|몰라|같아|겠지|거든|인데|어때|아니야)[.!?…~\s]*$/.test(trimmed)||
@@ -233,24 +256,19 @@ function inspectBlock(raw,markedLog){
 }
 function inferSpeaker(block,prev,next,c){
  if(!c||!block.dialogue||block.manual)return block.person;
- // Explicit prefixes and vocatives give direct evidence; narration is
- // consulted only when its actor or speech attribution is unambiguous.
- const direct=matchName(block.t,c,'\\s*[:：]');
- if(direct)return direct;
- const vocative=matchName(block.t,c,'(?:아|야|\u0020씨|님)(?=[,，.?!…~\\s]|$)');
- if(vocative&&!c.C)return opposite(vocative);
- if(next&&!next.dialogue){
-   const after=matchName(next.t,c,'(?:의\\s*(?:말|질문|목소리|속삭임|대답|농담|고백|부탁|제안|선언)|[이가]\\s*(?:말했|물었|속삭였|대답했|중얼거렸))');
-   if(after)return after;
- }
- if(prev&&!prev.dialogue){
-   const last=prev.t.slice(-270);
-   const voiced=matchName(last,c,'(?:의\\s*(?:목소리|입술|말투)|[은는이가]\\s*(?:조용히\\s*)?(?:말했|물었|속삭였|대답했|입을\\s*열|중얼거렸))');
-   if(voiced)return voiced;
-   const actor=matchName(prev.t,c,'(?:은|는|이|가)(?=\\s)');
-   if(actor)return actor;
-
- }
+ const prefix=block.t.trim().match(/^([^:：\n]{1,35})[:：]/);
+ if(prefix){const direct=matchName(prefix[1].trim(),c,'(?=$)');if(direct)return direct;}
+ if(c.C&&dogSound.test(block.t.trim()))return 'C';
+ // Nearby speech attribution outranks a vocative; explicit quoted address
+ // is a human-to-human clue, not a reason to mistake the dog for a speaker.
+ const after=next&&!next.dialogue?matchName(next.t.slice(0,180),c,'(?:의\\s*(?:말|질문|목소리|속삭임|대답|농담|고백|부탁|제안|선언)|'+subjectEnding+'(?:그렇게|라고|하고)\\s*'+speechVerbs+')'):'';
+ if(after)return after;
+ const before=prev&&!prev.dialogue?speechName(prev.t.slice(-320),c):'';
+ if(before)return before;
+ const vocative=matchName(block.t,c,'(?:아|야|\\s*씨|님)(?=[,，.?!…~\\s]|$)');
+ if(vocative&&vocative!=='C')return opposite(vocative);
+ if(prev&&!prev.dialogue){const actor=nearbyActor(prev.t.slice(-420),c,true);if(actor)return actor;}
+ if(next&&!next.dialogue){const spoken=speechName(next.t.slice(0,160),c);if(spoken)return spoken;}
  return '';
 }
 function parseBlock(raw,markedLog=false){const b=inspectBlock(raw,markedLog);return {...b,runs:parse(b.t,b.dialogue,b.person)}}
@@ -311,8 +329,8 @@ function parse(t,isD,speaker){
 }
 function paletteColor(key){return cfg.manualPalette.split(',').includes(key)?cfg[key]:(presets[activePair()]||presets.default)[key]||cfg[key]}
 function personHighlightColor(p){return paletteColor(p==='B'?'bHighlightColor':p==='C'?'cHighlightColor':'aHighlightColor')}
-function autoHighlightColor(person){const m=cfg.autoHighlightMode;return m==='custom'?cfg.autoHighlightCustomColor:m==='default'?(cfg.pair==='none'?paletteColor('aHighlightColor'):'#EEEEEE'):m==='auto'?personHighlightColor(person):personHighlightColor(m)}
-function highlightColor(st){const p=st.hlPerson||st.person||st.speaker;return st.autoHighlight?autoHighlightColor(p):personHighlightColor(st.hlPerson||'A')}
+function autoHighlightColor(person){const m=cfg.autoHighlightMode;if(person==='C'&&characters[activePair()]?.C&&['A','auto'].includes(m))return personHighlightColor('C');return m==='custom'?cfg.autoHighlightCustomColor:m==='default'?(cfg.pair==='none'?paletteColor('aHighlightColor'):'#EEEEEE'):m==='auto'?personHighlightColor(person):personHighlightColor(m)}
+function highlightColor(st){const p=st.hlPerson||st.person||st.speaker;return st.autoHighlight?autoHighlightColor(p):personHighlightColor(st.hlPerson||(p==='C'?'C':'A'))}
 function textColor(st){if(st.translation)return '#555555';const p=st.person||st.speaker;if(st.dialogue&&!characters[activePair()]?.[p])return '#000000';return st.dialogue||st.person?(cfg.dialogueStyle==='color'&&characters[activePair()]?.[p]?barColor(p):cfg.dialogueColor):cfg.bodyColor}
 function highlightBounds(){return cfg.highlightStyle==='full'?[-.57,1.14]:cfg.highlightStyle==='underline'?[.44,.11]:[.02,.46]}
 function titleHighlightColor(){return cfg.titleHighlightUseA?paletteColor('aHighlightColor'):cfg.titleHighlightColor}
@@ -321,7 +339,7 @@ function barColor(person){return characters[activePair()]?.[person]?paletteColor
 // Cache the detected pair: the canvas asks for a color for each character.
 let cachedPairSource,cachedPairMode,cachedPair;
 function activePair(){const source=$('source').value;if(source!==cachedPairSource||cfg.pair!==cachedPairMode){cachedPairSource=source;cachedPairMode=cfg.pair;cachedPair=findPair(source)||'default';}return cachedPair}
-function nameFor(pair,person){return characters[pair]?.[person]?.at(-1)||person}
+function nameFor(pair,person){return characters[pair]?.[person]?.at(-1)?.toUpperCase()||person}
 function pairTitle(pair=activePair()){return cfg.footerText.trim()||(characters[pair]?nameFor(pair,'A')+' × '+nameFor(pair,'B'):'')}
 function avatarKey(pair,p){return 'avatar:'+pair+':'+p}
 const defaultAvatars=new Map();

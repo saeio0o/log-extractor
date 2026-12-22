@@ -83,3 +83,15 @@
 .bg-position-help small{font-size:11px}
 
 .photo-size-help{display:block;margin:4px 0 0;font-size:11px;color:#858d99}
+
+#photoSplitRow[hidden]{display:none!important}.split-fields{margin:7px 0 3px}.split-fields label{display:flex;align-items:center;gap:8px;white-space:nowrap}.split-fields input{flex:1;min-width:40px;accent-color:#697b98}.split-fields output{min-width:48px;text-align:right;font-variant-numeric:tabular-nums}
+
+#statusOptions[hidden],#statusDesign[hidden],#statusPadRow[hidden],#statusPadXRow[hidden],#statusOuterXRow[hidden],#statusRuleGapRow[hidden]{display:none!important}.status-select-head{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:15px 0 3px;font-size:12px}.status-select-head>div{display:flex;gap:8px}.status-field-list{border:1px solid var(--line);border-radius:7px;padding:6px 10px;margin:6px 0 12px}.status-field-list .check{font-size:12px;margin:7px 0}.status-colors{grid-template-columns:repeat(2,minmax(0,1fr))}.status-colors label{font-size:11px}.status-colors input:disabled{opacity:.5}
+
+.status-editor{flex-shrink:0;border-top:1px solid var(--line);background:#fafbfc}.status-editor summary{cursor:pointer;padding:14px 18px;font-weight:600;color:#424956;display:flex;align-items:center;gap:9px;list-style:none}.status-editor summary::-webkit-details-marker{display:none}.status-editor summary::before{content:"";width:7px;height:7px;border-right:2px solid #8793a2;border-bottom:2px solid #8793a2;transform:rotate(-45deg);margin-right:2px}.status-editor[open] summary::before{transform:rotate(45deg)}.status-editor summary .muted{margin-left:auto;font-size:11px;font-weight:400}.status-editor-inner{padding:0 18px 12px}.status-editor-actions{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-bottom:8px}.status-editor-actions .textbtn{font-size:12px}#statusSource{display:block;width:100%;height:clamp(125px,25vh,260px);min-height:100px;max-height:580px;resize:vertical;border:1px solid var(--line);border-radius:7px;padding:12px;font-size:14px;line-height:1.75;letter-spacing:0;color:#515866;background:#fff}.status-editor-inner .smallnote{font-size:11px;line-height:1.5;margin:7px 0 0}.status-field-list .check{align-items:flex-start;overflow-wrap:anywhere}.status-field-list input{flex-shrink:0}
+
+.status-formatbar{padding:5px 6px;margin:0 0 6px;border:1px solid var(--line);border-radius:7px;background:#fff}.status-formatbar button{flex-shrink:0}
+
+.status-formatbar .status-title-btn{border:1px solid var(--line);background:#f8f9fb;color:#424956;font-size:12px;font-weight:600;padding:4px 8px;white-space:nowrap}
+
+#statusBarWidthRow[hidden],#statusBarGapRow[hidden],#statusBarAutoRow[hidden],#statusBarColorRow[hidden],#statusBorderColorRow[hidden]{display:none!important}
